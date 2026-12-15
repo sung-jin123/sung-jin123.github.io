@@ -1,0 +1,23 @@
+name: Verify Jekyll build
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Build with GitHub Pages Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify generated research pages
+        run: |
+          test -s _site/index.html
+          test -s _site/about/index.html
+          test -s _site/projects/rmpflow-safe-reactive-motion/index.html
+          test -s _site/projects/safe-e-stop-hri/index.html
