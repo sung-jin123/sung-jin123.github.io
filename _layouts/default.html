@@ -35,7 +35,7 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -61,8 +61,8 @@
     {% include footer.html %}
 
     <!-- Scripts -->
-    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
-    <script src="{{ '/assets/js/circuit-bg.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script src="{{ '/assets/js/circuit-bg.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
     <!-- 3D Model Viewer -->
     <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
@@ -83,7 +83,7 @@
     <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
 
     {% if page.layout == 'project' %}
-    <script src="{{ '/assets/js/project-viewer.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/project-viewer.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     {% endif %}
 
     <!-- Mermaid.js -->
