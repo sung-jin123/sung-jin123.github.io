@@ -1,22 +1,37 @@
 ---
 layout: project
-title: "SoC Integrated Platform for Robot Collision Safety"
-description: "Development of an SoC integrated platform for robot collision safety with real-time collision detection and avoidance intelligence (Ministry of Trade, Industry and Energy, Apr 2024 ~ Present)"
+title: Robot Collision Safety SoC Platform
+description: Proximity sensor signal-processing hardware, firmware, and
+  distance-based safety logic for a robot collision-safety platform.
 date: 2025-01-01
-categories: [Robotics, Sensor, PCB, ROS2]
+categories:
+  - Robotics
+  - Sensor
+  - Embedded
+  - ROS2
 featured: true
 published: true
-featured_image: "/assets/images/projects/soc-platform/featured.png"
-
+featured_image: /assets/images/projects/soc-platform/featured.png
 schematics:
-  - file: "/assets/images/projects/soc-platform/sensor_structure.png"
-    title: "Proximity Sensor Module Structure"
-    description: "Integrated proximity sensor platform base structure and layer composition (Capacitive Electrode, Active Shield, Dielectric Layer, Grounded Shield)"
-  - file: "/assets/images/projects/soc-platform/asic_hw.png"
-    title: "ASIC-Applied Sensor H/W Prototype"
-    description: "Proximity sensor module H/W prototypes with developed ASIC (NXA3110) for mobile robot and manipulator applications"
-
-video: "/assets/videos/soc-platform/demo.mp4"
+  - file: /assets/images/projects/soc-platform/sensor_structure.png
+    title: Proximity Sensor Module Structure
+    description: Integrated proximity sensor platform base structure and layer
+      composition (Capacitive Electrode, Active Shield, Dielectric Layer,
+      Grounded Shield)
+  - file: /assets/images/projects/soc-platform/asic_hw.png
+    title: ASIC-Applied Sensor H/W Prototype
+    description: Proximity sensor module H/W prototypes with developed ASIC
+      (NXA3110) for mobile robot and manipulator applications
+video: /assets/videos/soc-platform/demo.mp4
+order: 3
+kicker: Industry collaboration · Embedded sensing
+contribution_summary: PCB design, MCU firmware, proximity signal processing, and
+  robot safety-logic validation.
+contributions:
+  - ADC / digital circuit and PCB layout design
+  - Embedded signal acquisition and communication through I2C / CAN
+  - Distance-based deceleration and emergency-stop logic
+validation_summary: ASIC-applied sensor prototypes and proximity-based robot application tests.
 ---
 
 ## Project Overview
@@ -71,7 +86,7 @@ Developing a robot collision safety SoC with proximity sensing capability, along
 
 ---
 
-## ASIC Performance Results 
+## ASIC Performance Results
 
 Comparative testing of the developed ASIC (NXA3110) against the commercial chip (TI FDC2214) under identical conditions:
 
@@ -83,9 +98,8 @@ Comparative testing of the developed ASIC (NXA3110) against the commercial chip 
 | SNR | 49.84 | **61.58** |
 | Max Detection Range | 15 cm | **22 cm** |
 
-- **23% improvement** in SNR, **47% increase** in detection range (15cm → 22cm)
-- **98% success rate** confirmed over 100 repeated performance tests
-- Collision detection latency confirmed within **10ms**
+- Reported SNR increased from **49.84 to 61.58**, and detection range increased from **15 cm to 22 cm** under the comparison conditions
+The figures above describe the ASIC comparison and should be distinguished from the separate bendable-sensor and closed-loop robot experiments.
 
 ---
 
@@ -97,7 +111,7 @@ A three-level safety framework was developed for real-time obstacle response:
 - **Warning (10~25cm):** Deceleration to half speed ($\frac{1}{2}\dot{q}_{command}$)
 - **Emergency Stop (≤ 10cm):** Immediate halt ($0$)
 
-Distance values from the proximity sensing intelligence algorithm are passed through Variable Speed Scaling to the Position Controller, with validation ongoing on both manipulator and mobile robot platforms.
+Distance values from the proximity sensing intelligence algorithm are passed through Variable Speed Scaling to the Position Controller, with validation described here as a platform-level safety application. The separate proximity-sensor research pages document the mobile-robot and UR10 experiments.
 
 ---
 

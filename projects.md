@@ -6,14 +6,14 @@ permalink: /projects/
 
 <div class="projects-hero" style="padding: 100px 0; background: var(--background-color); border-bottom: 1px solid var(--border-color);">
     <div class="container">
-        <h1 style="color: var(--text-primary); font-size: var(--font-size-3xl); letter-spacing: -0.02em;">Archive</h1>
-        <p style="color: var(--text-secondary); opacity: 0.7; max-width: 600px; margin: 0 auto; font-weight: 300;">An index of robotics research, engineering prototypes, and design systems developed over the years.</p>
+        <h1 style="color: var(--text-primary); font-size: var(--font-size-3xl); letter-spacing: -0.02em;">Research & Projects</h1>
+        <p style="color: var(--text-secondary); opacity: 0.7; max-width: 600px; margin: 0 auto; font-weight: 300;">Proximity sensing and reactive robot control, supported by embedded systems and manipulation projects.</p>
     </div>
 </div>
 
 <div class="projects-page">
     <div class="container">
-        
+
         <!-- Filter Buttons -->
         <div class="projects-filters" style="margin: 60px 0;">
             <button class="filter-btn active" data-filter="all">All Works</button>
@@ -21,22 +21,23 @@ permalink: /projects/
                 <button class="filter-btn" data-filter="{{ category.slug }}">{{ category.name }}</button>
             {% endfor %}
         </div>
-        
+
         <!-- Projects Grid -->
         <div class="projects-grid" id="projects-grid">
-            {% for project in site.projects %}
-            <article class="project-card" 
+            {% assign ordered_projects = site.projects | sort: 'order' %}
+            {% for project in ordered_projects %}
+            <article class="project-card"
                      data-categories="{% for cat in project.categories %}{{ cat | slugify }} {% endfor %}">
-                
+
                 <!-- Project Image/Preview -->
                 <div class="project-preview">
                     {% if project.featured_image %}
-                        <img src="{{ project.featured_image | relative_url }}" 
-                             alt="{{ project.title }}" 
+                        <img src="{{ project.featured_image | relative_url }}"
+                             alt="{{ project.title }}"
                              class="project-image">
                     {% elsif project.models.first %}
                         <div class="model-preview">
-                            <model-viewer 
+                            <model-viewer
                                 src="{{ project.models.first.file | relative_url }}"
                                 alt="{{ project.title }}"
                                 camera-controls
@@ -49,7 +50,7 @@ permalink: /projects/
                             <i class="fas fa-robot"></i>
                         </div>
                     {% endif %}
-                    
+
                     <div class="project-overlay">
                         <a href="{{ project.url | relative_url }}" class="project-link">
                             <i class="fas fa-eye"></i>
@@ -57,7 +58,7 @@ permalink: /projects/
                         </a>
                     </div>
                 </div>
-                
+
                 <!-- Project Info -->
                 <div class="project-info">
                     <div class="project-categories">
@@ -65,13 +66,13 @@ permalink: /projects/
                             <span class="category-tag">{{ category }}</span>
                         {% endfor %}
                     </div>
-                    
+
                     <h3 class="project-title">
                         <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
                     </h3>
-                    
+
                     <p class="project-excerpt">{{ project.description | truncate: 120 }}</p>
-                    
+
                     <div class="project-features">
                         {% if project.models %}
                             <span class="feature-badge" title="3D Models">
@@ -79,21 +80,21 @@ permalink: /projects/
                                 {{ project.models.size }}
                             </span>
                         {% endif %}
-                        
+
                         {% if project.schematics %}
                             <span class="feature-badge" title="Schematics">
                                 <i class="fas fa-microchip"></i>
                                 {{ project.schematics.size }}
                             </span>
                         {% endif %}
-                        
+
                         {% if project.code_files %}
                             <span class="feature-badge" title="Code Files">
                                 <i class="fas fa-code"></i>
                                 {{ project.code_files.size }}
                             </span>
                         {% endif %}
-                        
+
                         {% if project.gallery %}
                             <span class="feature-badge" title="Media">
                                 <i class="fas fa-images"></i>
@@ -101,7 +102,7 @@ permalink: /projects/
                             </span>
                         {% endif %}
                     </div>
-                    
+
                     <div class="project-meta">
                         {% if project.date %}
                             <span class="project-date">
@@ -109,8 +110,8 @@ permalink: /projects/
                                 {{ project.date | date: "%B %Y" }}
                             </span>
                         {% endif %}
-                        
-                        {% if project.github_url %}
+
+                        {% if project.github_url and project.github_url != '' %}
                             <a href="{{ project.github_url }}" class="github-link" target="_blank">
                                 <i class="fab fa-github"></i>
                             </a>
@@ -120,7 +121,7 @@ permalink: /projects/
             </article>
             {% endfor %}
         </div>
-        
+
         {% if site.projects.size == 0 %}
         <div class="no-projects">
             <div class="no-projects-content">
@@ -133,7 +134,7 @@ permalink: /projects/
             </div>
         </div>
         {% endif %}
-        
+
     </div>
 </div>
 
@@ -142,15 +143,15 @@ permalink: /projects/
 document.addEventListener('DOMContentLoaded', function() {
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
-    
+
     filterButtons.forEach(button => {
         button.addEventListener('click', function() {
             const filter = this.getAttribute('data-filter');
-            
+
             // Update active button
             filterButtons.forEach(btn => btn.classList.remove('active'));
             this.classList.add('active');
-            
+
             // Filter projects
             projectCards.forEach(card => {
                 if (filter === 'all') {

@@ -1,13 +1,13 @@
 # Site settings
 title: "SungJin Han"
-description: "M.S. Student in Intelligent Robotics | Sungkyunkwan University."
+description: "Bendable proximity sensors, sensor fusion, and reactive robot control for safe human–robot interaction."
 url: "https://sung-jin123.github.io"
 baseurl: ""
-author: "SungJinHan"
+author: "SungJin Han"
 email: "sungjinhan@g.skku.edu"
-github_username: "your-github-username"
-linkedin_username: "your-linkedin"
-twitter_username: "your-twitter"
+github_username: "sung-jin123"
+linkedin_username: ""
+twitter_username: ""
 
 # Build settings
 markdown: kramdown
@@ -61,19 +61,16 @@ navigation:
 project_categories:
   - name: "Robotics"
     slug: "robotics"
-    description: "Autonomous robots and robotic systems"
+  - name: "HRI"
+    slug: "hri"
+  - name: "Sensor"
+    slug: "sensor"
+  - name: "Embedded"
+    slug: "embedded"
+  - name: "Computer Vision"
+    slug: "computer-vision"
   - name: "Mechatronics"
     slug: "mechatronics"
-    description: "Integration of mechanical, electrical, and software systems"
-  - name: "Arduino"
-    slug: "arduino"
-    description: "Arduino-based projects and prototypes"
-  - name: "3D Printing"
-    slug: "3d-printing"
-    description: "Custom 3D printed components and designs"
-  - name: "IoT"
-    slug: "iot"
-    description: "Internet of Things devices and applications"
 
 # 3D Model settings
 models:

@@ -1,280 +1,137 @@
 ---
 layout: project
-title: "RMPflow-Based Safe Reactive Motion Planning Using Proximity Sensors for Human-Robot Interaction"
-description: "Step-by-step development of a bendable capacitive proximity sensor and a real-time reactive safety control framework based on RMPflow (M.S. Seminars 1–4)"
+title: Proximity-Based Reactive Avoidance
+description: Bendable capacitive proximity sensing and ToF fusion connected to
+  RMPflow control, validated on a UR10 in static, dynamic, and pick-and-place
+  experiments.
 date: 2026-01-30
-categories: [Robotics, HRI, Sensor, ROS, RMPflow]
-featured_image: "/assets/images/projects/rmpflow-hri/featured.png"
-github_url: ""
-demo_url: ""
-
-schematics:
-  - file: "/assets/images/projects/rmpflow-hri/bendable-sensor-pp.png"
-    title: "Bendable Sensor (Planar + Planar)"
-    description: "Mechanically Bendable Sensor Structure (Planar + Planar)"
-  - file: "/assets/images/projects/rmpflow-hri/bendable-sensor-pL.png"
-    title: "Bendable Sensor (Planar + Loop)"
-    description: "Mechanically Bendable Sensor Structure (Planar + Loop)"
-  - file: "/assets/images/projects/rmpflow-hri/gen3-sensor.png"
-    title: "GEN3 Bendable Sensor"
-    description: "GEN3 Bendable Sensor Structure and UR10 Integration"
-  - file: "/assets/images/projects/rmpflow-hri/RMP-FLOW-CONTROL.png"
-    title: "RMPflow Control Framework"
-    description: "RMPflow Based Control Framework with Proximity Sensor"
-
-video: "/assets/videos/rmpflow-hri/demo.mp4"
-
+order: 1
+kicker: Core research · Sensing to control
+categories:
+  - Robotics
+  - HRI
+  - Sensor
+  - ROS2
+  - RMPflow
+featured: true
+featured_image: /assets/images/projects/proximity-validation/sensor-mounted.webp
+contribution_summary: Sensor design, embedded processing, distance fusion,
+  self-detection compensation, and RMPflow integration.
+contributions:
+  - Bendable sensor redesign and fabrication for mounting on robot links
+  - Capacitive–ToF distance estimation and learning-based self-detection
+    compensation
+  - RMPflow integration and real-robot reactive avoidance experiments
+validation_summary: UR10 validation under static obstacles, human approach, and
+  pick-and-place task conditions.
+gallery:
+  - file: /assets/images/projects/proximity-validation/sensor-mounted.webp
+    description: Bendable proximity sensor installation on the UR10. The sensor
+      modules follow the curved link surfaces.
+    width: 1600
+    height: 665
+  - file: /assets/images/projects/proximity-validation/static-process.webp
+    description: "Static obstacle avoidance: the robot changes its trajectory and
+      returns toward the goal."
+    width: 1600
+    height: 993
+  - file: /assets/images/projects/proximity-validation/dynamic-process.webp
+    description: Dynamic obstacle avoidance under human approach.
+    width: 1600
+    height: 702
+  - file: /assets/images/projects/proximity-validation/pick-and-place.webp
+    description: "Pick-and-place sequence: proximity-triggered avoidance during
+      transfer while continuing the manipulation task."
+    width: 1600
+    height: 602
+  - file: /assets/images/projects/proximity-validation/pnp-trajectory.webp
+    description: "Pick-and-place end-effector trajectories. Blue: without obstacle.
+      Red: with obstacle. Axes are in meters."
+    width: 1600
+    height: 1209
+  - file: /assets/images/projects/proximity-validation/pnp-sensor-distance.webp
+    description: Sensor distance responses during the pick-and-place experiment.
+    width: 1600
+    height: 751
+  - file: /assets/images/projects/rmpflow-hri/RMP-FLOW-CONTROL.png
+    description: Control framework connecting proximity sensor measurements to
+      reactive robot motion.
+    width: 1939
+    height: 850
+video: /assets/videos/rmpflow-hri/demo.mp4
 ---
 
-## Overview
+## Research objective
 
-This research develops a **bendable capacitive proximity sensor** that can be mounted on both flat and curved surfaces, and integrates it with an **RMPflow**-based reactive motion control framework for safe **Human-Robot Interaction (HRI)** — conducted throughout M.S. seminars 1 to 4.
+Enable a manipulator to detect a nearby person or obstacle **before contact**, change its motion, and continue toward its task goal. This work connects **bendable capacitive proximity sensors and ToF-based distance fusion** to an RMPflow reactive controller.
 
-As the level of human-robot collaboration increases, the development of reliable HRC technologies becomes essential. Accordingly, sensor technologies that enable robots to perceive their surrounding environment are receiving growing attention.
-Conventional safety sensors suffer from blind spots, limited short-range detection, and inability to conform to curved surfaces.
+The system combines mechanical sensor design, embedded acquisition, distance estimation, self-detection compensation, and real-robot control. Its development and experimental validation are documented in my 2026 master's thesis, *Safe Reactive Control for Human-Robot Interaction Using Bendable Capacitive Proximity Sensor*.
 
----
+## Sensor design: from planar to separated electrodes
 
-## Assigned Tasks
+The initial planar–planar structure suffered from inter-electrode interference and output imbalance when bent. A planar–loop revision reduced overlap, but sensing performance still limited robot integration. The separated-type design physically separates two C-type electrodes while retaining a kerf-pattern structure for flat and curved mounting.
 
-- **[Gen3] Bendable Proximity Sensor Redesign & Fabrication**
-- **RMPflow-based Reactive Motion Control Framework Integration with Proximity Sensor**
-- **Real-time Obstacle Avoidance Experiment Validation on UR-10**
+| Final sensor specification | Value |
+|---|---|
+| Proximity sensing range | 0–250 mm |
+| Sampling rate | 100 Hz |
+| Input voltage | 5–24 V |
+| Interface | CAN |
 
----
+These are the separated-type specifications reported in the thesis. Earlier prototypes and seminar evaluations used different geometries and sensing ranges; their measurements are not treated as specifications of the final sensor.
 
-## 1. Mechanically Bendable Sensor Structure (Planar + Planar)
+## Distance estimation and sensor fusion
 
-### Design Background
+Capacitive output is nonlinear with distance. ToF supplies a reference for adaptive calibration and a complementary distance estimate. The processing pipeline converts capacitance into distance, estimates uncertainty, and fuses the two sensing modalities.
 
-Capacitive sensors detect the approach of objects using an electric field. The principle of the Self-Capacitance method is as follows:
+Offline model comparison reported double-exponential fitting RMSEs of **9.10 mm for C1** and **10.23 mm for C2**. These values describe the model-comparison experiment, rather than the complete closed-loop sensing system.
 
-$$C \approx \varepsilon_0 \varepsilon_r \frac{2 A_1 A_2}{A_1 + A_2} \cdot \frac{1}{d}$$
+The subsequent fusion evaluation reports:
 
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/capacitive-principle.png" alt="Single-Ended Capacitance Principle">
-  <figcaption>Single-Ended Capacitance Principle</figcaption>
-</figure>
+| Evaluation range | C1 fused accuracy | C2 fused accuracy |
+|---|---|---|
+| 20–260 mm, full evaluation range | 94.53% | 93.77% |
+| 20–60 mm, near range | 79.23% | 68.55% |
 
-As distance $d$ decreases, capacitance $C$ increases.
+Accuracy follows the thesis's relative-distance-error evaluation against a linear-stage reference. Near-range errors remain a limitation; the full-range averages should not be interpreted as uniform accuracy at every distance. The 20–260 mm evaluation interval is distinct from the sensor's stated 0–250 mm specification.
 
-### Structure
+## Self-detection compensation
 
-By applying a **Kerf pattern** to the electrodes, the sensor achieves a bendable structure that can freely transition between Flat and Bending configurations.
+Robot motion changes the electric field around the sensor. Adjacent sensors and the robot's own structure can therefore produce readings unrelated to an external obstacle.
 
-- **Electrode (1)**: Planar-Type (top)
-- **Electrode (2)**: Planar-Type (bottom)
-- **Shield Electrode**: External noise shielding
-- **ToF Sensor × 2**: Fusion sensor for distance correction
-- **MCU + FDC2214**: Capacitance measurement and CAN transmission
+A learning-based model uses robot joint-state information to predict this self-detection component. Compensation is applied before the resulting distance information is used for reactive control.
 
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/bendable-sensor-pp.png" alt="Mechanically Bendable Sensor Structure (Planar + Planar)">
-  <figcaption>Mechanically Bendable Sensor Structure (Planar + Planar)</figcaption>
-</figure>
+## RMPflow integration
 
-### Limitations
+The compensated proximity distance drives obstacle-avoidance policies. RMPflow combines these with target-reaching and motion-limiting policies to produce joint-space acceleration commands.
 
-Since both electrodes share the same Planar structure, bending causes **Capacitance Imbalance** between the two electrodes, making accurate distance estimation difficult.
+**Signal path:** capacitive + ToF sensing → embedded acquisition → distance estimation and fusion → self-detection compensation → RMPflow → robot motion.
 
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/capacitance-imbalance.png" alt="capacitance-imbalance">
-  <figcaption>Capacitance Imbalance</figcaption>
-</figure>
+The proximity-based controller provides continuous motion adjustment as the obstacle approaches, instead of using the sensor only as a stop condition.
 
----
+<h2 id="experimental-validation">Experimental validation</h2>
 
-## 2. Mechanically Bendable Sensor Structure (Planar + Loop)
+### 1. Static obstacle avoidance
 
-### Electrode Redesign
+The UR10 deviated from its unobstructed reference trajectory to avoid a nearby static obstacle, then converged toward the target. The thesis presents both the three-dimensional trajectory and the corresponding sensor responses.
 
-To resolve the imbalance of the Planar + Planar structure, the bottom electrode was replaced with a **Loop-Type**. The Loop electrode has an open center, which reduces the overlapping area of the electric field with the top Planar electrode, thereby decreasing the capacitance imbalance between the two electrodes.
+### 2. Dynamic avoidance under human approach
 
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/Change-electrode.png" alt="Change-electrode">
-  <figcaption>Change Electrode (Planar → Loop)</figcaption>
-</figure>
+When a person approached the robot, direction-dependent sensor responses triggered a reactive deviation. The robot then continued toward its target despite the changing approach timing and direction.
 
-### ToF Cover Fixation Comparison
+### 3. Avoidance during pick-and-place
 
-Since the Loop-Type electrode could not fix the ToF sensor, the top cover was redesigned. Three fixation types were evaluated:
+During the transfer stage of a grasp-and-place task, human approach triggered an avoidance motion. The robot adjusted its path and continued to the place position, demonstrating **task continuity during reactive avoidance** in the reported experiment.
 
-| Type | Description |
-|------|-------------|
-| Horizontal Fix Type | Horizontal fixation, stable |
-| Line Fix Type | Linear fixation, lightweight |
-| Vertical Fix Type | Vertical fixation |
+These experiments demonstrate the implemented behaviors under the tested conditions. They do not establish a success rate across unreported repeated trials.
 
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/top-cover.png" alt="Design Loop-Type Electrode Top Cover">
-  <figcaption>Design Loop-Type Electrode Top Cover</figcaption>
-</figure>
+## Research scope and next steps
 
-### Validation Results and Limitations
+The completed work covers static, dynamic, and pick-and-place avoidance on the UR10. Further work includes broader surface coverage, multi-channel expansion, and long-term evaluation across more objects and operating conditions.
 
-Measurement of the capacitance variation confirmed that the Capacitance Imbalance issue was resolved.
-However, as shown below, the maximum detection range of approximately 100 mm was insufficient for mounting on a real manipulator to detect and avoid objects, leading to a plan for full redesign.
+For the mobile robot's threshold-based emergency-stop application, see [Proximity-Based Emergency Stop]({{ '/projects/safe-e-stop-hri/' | relative_url }}).
 
-| Metric | Mechanically Bendable Sensor |
-|--------|------------------------------|
-| Standard Deviation | ~104–120 mm |
-| RMSE | ~111–155 mm |
-| Maximum Detection Range | 100 mm |
+## Selected references
 
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/Performance-Evaluation-of-Bendable-Sensor.png" alt="Validation Mechanically bendable sensor">
-  <figcaption>Validation of Mechanically Bendable Sensor</figcaption>
-</figure>
-
----
-
-## 3. [GEN3] Bendable Sensor Development
-
-### Improvement Goals
-
-| Item | Previous Generation Limitation | Gen3 Improvement |
-|------|-------------------------------|------------------|
-| Electrode Overlap | Reduced accuracy at short distances | Separated electrode redesign |
-| Manufacturability | 1 mm spacing pattern not manufacturable | Modified to manufacturable pattern |
-| Size | 150×150 mm (not integrable on robot) | Optimized to **190×80 mm** |
-| Kerf Structure | Must be preserved | Flat-Bending structure maintained |
-
-### Electrode Size Optimization
-
-Through comparison of various samples, **190×80 mm** was selected as the final size, satisfying both sensing performance and manufacturability.
-
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/Optimizing-Electrode-Design-via-Area-Comparison.png" alt="Optimizing Electrode Design via Area Comparison">
-  <figcaption>Optimizing Electrode Design via Area Comparison</figcaption>
-</figure>
-
-### Whole-Body Integration on UR10
-
-A total of **8 Gen3 sensor modules** were mounted on the UR10 — 4 on the **Upper Arm** and 4 on the **Lower Arm** — establishing full-coverage proximity sensing.
-
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/UR10-sensor-integration.png" alt="GEN3 Bendable Sensor Configuration for UR10">
-  <figcaption>GEN3 Bendable Sensor Configuration for UR10</figcaption>
-</figure>
-
-### Performance Comparison (vs. Previous Generation)
-
-| Metric | Previous Gen | **Gen3** | Improvement |
-|--------|-------------|---------|-------------|
-| Standard Deviation | ~104–120 mm | **~35 mm** | ~70% ↑ |
-| RMSE | ~111–155 mm | **~35–37 mm** | ~75% ↑ |
-| Maximum Detection Range | 100 mm | **200 mm** | 2× ↑ |
-
----
-
-## 4. Real-Time Adaptive Measurement Model
-
-### Nonlinearity Problem and Fusion Correction Algorithm
-
-Capacitive sensors have a **nonlinear relationship** between distance and capacitance, making accurate distance estimation difficult. ToF sensors offer high accuracy but have a narrow field of view and blind spots at short range. A model that fuses both sensors to correct nonlinearity in real time is proposed.
-
-Data is received from both the **capacitive sensor** and the **ToF sensor**, where the ToF distance is used as the reference distance.
-A distance conversion model is constructed using **(X: capacitance, Y: ToF distance)** data pairs, and the coefficients $a$, $b$ are updated in real time to output accurate distance values.
-
-$$X = a \cdot e^{b \cdot Y}$$
-
-The degradation in distance measurement reliability as the **S/N ratio** of the capacitive sensor signal decreases is quantified using a first-order Taylor approximation.
-The distance uncertainty arising from capacitive sensor noise and measurement variation is computed, and higher weights are assigned to estimates with lower uncertainty, yielding an optimally fused distance value with the ToF sensor.
-
-The constants *a* and *b* are dynamically estimated using **least squares** on the collected data pairs. Once determined, the inverse formula gives accurate distance:
-
-$$Y = \frac{1}{b} \cdot (\ln X - \ln a)$$
-
-This fusion approach linearizes the capacitive sensor output and eliminates the ToF near-range blind spot.
-
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/Real-Time-Adaptive-Measurement-Model.png" alt="Real-Time Adaptive Measurement Model">
-  <figcaption>Real-Time Adaptive Measurement Model</figcaption>
-</figure>
-
----
-
-## 5. RMPflow Based Control Framework with Proximity Sensor
-
-### RMPflow Overview
-
-**RMPflow** (Riemannian Motion Policy flow) is a framework that combines multiple policies to generate **real-time single joint acceleration commands**.
-
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/RMP-FLOW.png" alt="RMP Flow Framework">
-  <figcaption>RMP Flow Framework</figcaption>
-</figure>
-
-### Applied Policy Composition
-
-| Policy | Role |
-|--------|------|
-| **Target RMP** | Reaching the target position |
-| **Obstacle Avoidance RMP** | Obstacle avoidance |
-| **Joint Limit RMP** | Joint limit protection |
-| **Joint Velocity Limit RMP** | Velocity limiting |
-| **Magnetic RMP** | Path guidance |
-
-RMPflow composes the above 5 policies into a single joint acceleration command and delivers it to the Position-Controlled System.
-
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/RMP-FLOW-Policy.png" alt="RMP Flow Policy">
-  <figcaption>RMP Flow Policy</figcaption>
-</figure>
-
----
-
-## 6. Self-Detection Effects Before and After Compensation
-
-### Problem Definition
-
-When the robot moves, changes in the electric field caused by joint rotation introduce noise into the sensor readings. In addition, **Self-Detection** noise arising from mutual detection between adjacent sensors can be mistaken for actual obstacle signals, potentially causing malfunction.
-
-### Learning-Based Compensation Model
-
-- **Input**: Joint angle $q \in \mathbb{R}^{16}$, joint velocity $\dot{q} \in \mathbb{R}^{16}$
-- **Architecture**: FC 128 → 256 → 256 → 16 (Activation: ReLU)
-- **Output**: Predicted self-detection value $\hat{y}_{pred}$
-
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/SD.png" alt="SD">
-  <figcaption>Learning-Based Self-Detection Modeling</figcaption>
-</figure>
-
-Compensation formula:
-
-$$y_{comp} = y_{raw} - (\hat{y}_{pred} - \text{BASE})$$
-
-The dataset was collected using **10 planned trajectories × 3 speed settings**.
-
-### Performance Comparison Before and After Compensation
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| Standard Deviation | 4,003.86 | 710.53 | **82.25% ↑** |
-| RMSE | 5,146.29 | 3,712.88 | 27.85% ↑ |
-| Peak-to-Peak | 13,372.00 | 5,656.00 | **57.70% ↑** |
-
-<figure>
-  <img src="/assets/images/projects/rmpflow-hri/SD-RESULT.png" alt="SD-RESULT">
-  <figcaption>Self-Detection Compensation Result</figcaption>
-</figure>
-
-Self-detection noise induced by the robot's own motion was **effectively eliminated** after compensation.
-
----
-
-## Future Work
-
-- Optimize **RMP parameter tuning** tailored to proximity sensor characteristics
-- Enhance **End-Effector reactive motion** by integrating additional Radar and Vision sensors
-- Extend the framework toward an **Avoidance Control framework** that allows the robot to maintain a safe distance from humans while continuing its task
-
----
-
-## References
-
-- H. Yim, "Reliable Proximity and Tactile Fusion Sensor Utilizing Field Sensing for Physical Human–Robot Interaction," Ph.D. dissertation, Dept. of Mechanical Engineering, Sungkyunkwan University, 2025.
-- Cheng, C.-A., et al. (2019). RMPflow: A Computational Graph for Automatic Motion Policy Generation. *WAFR*.
-- Wang, R., et al. (2024). A Smooth Velocity Transition Framework Based on Hierarchical Proximity Sensing for Safe HRI. *IEEE RA-L*.
-- Navarro, S., et al. (2022). Proximity Perception in Human-Centered Robotics: A Survey. *IEEE TRO, 38*(3), 1599–1620.
+- S.-J. Han, *Safe Reactive Control for Human-Robot Interaction Using Bendable Capacitive Proximity Sensor*, master's thesis, Sungkyunkwan University, 2026. Sensor specifications: Table 2.4; model comparison: Table 2.2; fusion evaluation: Table 2.3; robot validation: Chapter 3.
+- Cheng, C.-A., et al., “RMPflow: A Computational Graph for Automatic Motion Policy Generation,” WAFR, 2019.

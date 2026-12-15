@@ -8,7 +8,7 @@ permalink: /about/
     <div class="container">
         <h1 style="font-size: var(--font-size-3xl); letter-spacing: -0.02em; color: var(--text-primary);">SungJin Han (한성진)</h1>
         <p style="color: var(--text-secondary); opacity: 0.7; max-width: 600px; margin: 0 auto; font-weight: 300;">M.S. Student in Intelligent Robotics · Sungkyunkwan University<br>
-        sungjinhan@g.skku.edu.</p>
+        sungjinhan@g.skku.edu</p>
     </div>
 </div>
 
@@ -17,8 +17,8 @@ permalink: /about/
 
         <section class="about-section">
             <h2>About Me</h2>
-            <p>I am an M.S. student at the Robotics Innovatory Lab, Sungkyunkwan University. My research focuses on real-time adaptive reactive control using bendable capacitive proximity sensors for safe Human-Robot Interaction.</p>
-            <p>I received my B.S. in Mechanical System Engineering from Hansung University (2023), where my thesis explored Automated logistics organization in unmanned convenience stores Design and build a deep learning-based 4DOF robot arm.</p>
+            <p>I am an M.S. student at the Robotics Innovatory Lab, Sungkyunkwan University. My research connects bendable capacitive proximity sensors to real-time reactive robot control for safe Human–Robot Interaction. I work across sensor design and fabrication, embedded signal processing, capacitive–ToF distance fusion, and RMPflow-based reactive avoidance.</p>
+            <p>I received my B.S. in Mechanical System Engineering from Hansung University (2023), where my capstone project combined YOLOv4 object detection, inverse kinematics, and a 4-DOF robot arm for automated shelf restocking.</p>
         </section>
 
         <section class="about-section">
@@ -62,14 +62,15 @@ permalink: /about/
         </section>
 
         <section class="about-section">
-            <h2>Publications</h2>
-            <div class="getting-started-steps">
-                <ol>
-                    <li><strong>한성진</strong>, 강현창, 성혁제, 송영빈, 최혁렬, <em>"Real-Time Adaptive Reactive Control Framework Using a Bendable Capacitive Proximity Sensor"</em>, <em>한국로봇종합학술대회 (KRcC 2026)</em>, Pyeongchang, Korea, Feb. 2026 — Poster</li>
-                    <li>송영빈, 강현창, 성혁제, <strong>한성진</strong>, 최혁렬, <em>"Development of a Capacitive Proximity Sensor Platform for Safe Human–Robot Interaction"</em>, <em>한국로봇종합학술대회 (KRcC 2026)</em>, Pyeongchang, Korea, Feb. 2026 — Poster</li>
-                </ol>
-            </div>
-        </section>
+<h2>Master’s Research</h2>
+<p><em>Safe Reactive Control for Human-Robot Interaction Using Bendable Capacitive Proximity Sensor</em> (2026).</p>
+<p>I developed a bendable proximity sensing system and connected its distance estimates to real-robot safety behaviors. Validation includes AMR emergency stopping and UR10 reactive avoidance with static obstacles, human approach, and a pick-and-place task.</p>
+<p><a href="{{ '/projects/rmpflow-safe-reactive-motion/' | relative_url }}">Explore the proximity-based reactive avoidance research →</a></p>
+</section>
+<section class="about-section" id="publications">
+<h2>Publications</h2>
+{% include publications.html %}
+</section>
 
         <section class="about-section">
             <h2>Patents</h2>
@@ -101,7 +102,7 @@ permalink: /about/
                 </div>
                 <div class="perfect-for-item">
                     <h4>한성 학술소모임 지원프로그램</h4>
-                    <p>Hansung University · Dec. 2022</p>
+                    <p>Excellence Award · Bladeless Drone Project<br>Hansung University · Dec. 2022</p>
                 </div>
             </div>
         </section>
@@ -253,15 +254,15 @@ permalink: /about/
     .features-list {
         grid-template-columns: 1fr;
     }
-    
+
     .perfect-for-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .tech-stack {
         justify-content: center;
     }
-    
+
     .cta-buttons {
         flex-direction: column;
         align-items: center;

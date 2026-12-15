@@ -1,147 +1,95 @@
 ---
 layout: project
-title: "Safe E-Stop Motion for HRI Using Proximity Sensor"
-description: "A real-time adaptive reactive control framework for safe HRI based on a bendable capacitive proximity sensor that conforms to flat and curved robot surfaces."
+title: Proximity-Based Emergency Stop
+description: Bendable capacitive proximity sensing with ToF fusion for
+  pre-contact emergency stopping, extended from the conference framework to
+  mobile-robot validation.
 date: 2026-02-01
-categories: [Robotics, HRI, Sensor, ROS2]
-featured_image: "/assets/images/projects/safe-e-stop-hri/featured.png"
-github_url: ""
-demo_url: ""
-
+order: 2
+kicker: Robot safety · Mobile platform
+categories:
+  - Robotics
+  - HRI
+  - Sensor
+  - ROS2
 featured: true
-
 published: true
-
-schematics:
-  - file: "/assets/images/projects/safe-e-stop-hri/sensor_structure.png"
-    title: "Bendable Capacitive Proximity Sensor"
-    description: "Structure of the bendable capacitive proximity sensor"
-  - file: "/assets/images/projects/safe-e-stop-hri/framework.png"
-    title: "Adaptive Reactive Control Framework"
-    description: "Architecture of adaptive reactive control framework"
-  - file: "/assets/images/projects/safe-e-stop-hri/result.png"
-    title: "Experimental Results"
-    description: "Experimental results - sensor distance and joint velocity response"
+featured_image: /assets/images/projects/proximity-validation/mobile-static.webp
+contribution_summary: Bendable sensor fabrication, embedded acquisition,
+  distance estimation, and proximity-triggered stop logic.
+contributions:
+  - Bendable capacitive sensor design and fabrication
+  - Capacitive–ToF fusion and MCU firmware with I2C / CAN communication
+  - Proximity-triggered stop logic and robot application validation
+validation_summary: Mobile robot emergency stopping with a static obstacle and
+  sudden human approach; sensor-distance traces document threshold activation.
+gallery:
+  - file: /assets/images/projects/proximity-validation/mobile-robot.webp
+    description: Bendable proximity sensor configuration on the mobile robot.
+    width: 1600
+    height: 1054
+  - file: /assets/images/projects/proximity-validation/mobile-static.webp
+    description: "Static obstacle scenario: the mobile robot approaches a box along
+      a straight path."
+    width: 1600
+    height: 1031
+  - file: /assets/images/projects/proximity-validation/mobile-human.webp
+    description: "Sudden human-approach scenario: a person enters the frontal
+      sensing region from a corner."
+    width: 1600
+    height: 1257
+  - file: /assets/images/projects/proximity-validation/mobile-results.webp
+    description: Fused-distance traces for the two mobile-robot scenarios and the
+      emergency-stop threshold.
+    width: 930
+    height: 1285
+  - file: /assets/images/projects/safe-e-stop-hri/sensor_structure.png
+    description: Bendable sensor structure used in the earlier conference-stage framework.
 ---
 
-## Project Overview
+## Objective and development
 
-We present a real-time adaptive reactive control framework for safe Human–Robot Interaction (HRI) based on a bendable capacitive proximity sensor that conforms to flat and curved robot surfaces. A kerf-patterned electrode enables robust mounting on AMRs (Autonomous Mobile Robots) and Manipulators, while model-based fusion with a ToF (Time-of-Flight) sensor linearizes and denoises distance estimates.
+Use robot-mounted proximity sensing to detect an approaching object before physical contact and trigger a stop. The research began with a bendable capacitive sensor and a real-time control framework presented at the **2026 Korea Robotics Society Annual Conference**.
 
-**Presented at:** 한국로봇종합학술대회 (KRcC 2026), Pyeongchang, Korea, Feb. 2026 — Poster
+The 2026 master's thesis extends the robot application with **mobile-robot emergency-stop experiments**. This page distinguishes that validation from the earlier manipulator trajectory-stop framework.
 
-**Authors:** 한성진, 강현창, 성혁제, 송영빈, 최혁렬 (Sungkyunkwan University)
+## Sensing and embedded processing
 
----
+A kerf-patterned electrode structure supports attachment to planar and curved surfaces. Capacitive sensing is combined with ToF distance information to compensate for nonlinear output and obtain a fused distance estimate.
 
-## Motivation
+I2C connects the sensing hardware to the microcontroller; CAN transfers processed sensor information to the robot system. The final separated-type sensor reports a **100 Hz sampling rate** and a **0–250 mm sensing range**. Earlier conference-stage prototypes reported approximately 200 mm under their test conditions.
 
-Existing sensing approaches for HRI have critical limitations:
+Detailed sensor design, model comparison, and fusion results are described in [Proximity-Based Reactive Avoidance]({{ '/projects/rmpflow-safe-reactive-motion/' | relative_url }}).
 
-- **Tactile / Force sensors** — detect only post-contact state changes; cannot prevent contact before it occurs
-- **Vision sensors** — blind spots caused by occlusion from the operator; unsuitable for close-range HRI
-- **Conventional sensors** — require individual redesign for each robot platform and mounting location
+<h2 id="mobile-robot-validation">Mobile robot validation</h2>
 
-To address these limitations, we developed a bendable capacitive proximity sensor applicable to diverse robot platforms without hardware modification, combined with a real-time adaptive reactive control framework.
+### Stop decision
 
----
+The mobile platform uses fused distances from two sensing channels. A stop is triggered when **either channel falls below a 200 mm safety-distance threshold**. This threshold is a controller setting, distinct from the sensor's maximum sensing range.
 
-## Assigned Tasks
+### Static obstacle
 
-- **Bendable Capacitive Proximity Sensor Design & Fabrication**
-- **Capacitive & ToF Sensor Fusion for Distance Estimation**
-- **MCU Firmware Development with I2C & CAN Communication**
-- **ROS-based Real-Time Emergency Stop (E-stop) Safety Control System Development**
+The robot moved forward at low speed toward a stationary box. Both fused-distance channels decreased as the obstacle approached. The stop condition activated below the threshold, and the robot stopped before contact. The reported distance traces settled at approximately **130–150 mm** after stopping.
 
----
+### Sudden human approach
 
+A person entered the frontal sensing region from a corner while the robot moved forward. The measured distance dropped rapidly, triggering the stop condition. When the person left the sensing region, the recorded distance returned to the background state.
 
-## Bendable Capacitive Proximity Sensor
-
-### Structure
-The sensor consists of two capacitive sensing layers with a **kerf pattern** applied to each layer, enabling free switching between flat and bending configurations.
-
-| Component | Description |
+| Scenario | Observed behavior |
 |---|---|
-| Electrode ADC 1 / 2 | Capacitive sensing electrodes |
-| ToF Sensor 1 / 2 | Time-of-Flight distance sensors |
-| Microcontroller | FDC2214 capacitive ASIC + STM32F7RET6 |
-| Shield Electrode | EMI shielding layer |
-| Sensor Frame | Structural support frame |
+| Stationary box | Pre-contact stop during forward approach |
+| Sudden human approach | Threshold-triggered stop following rapid distance reduction |
 
-### Key Features
-- **Flat ↔ Bending** conversion without additional hardware changes
-- Mountable on **AMR** and **Manipulator** surfaces
-- Stable sensing range of approximately **200 mm**
-- Sensor signals are acquired via the **I2C interface**, converted into distance estimates within the **MCU**, and subsequently streamed to **ROS2** via the **CAN bus**.
+The accompanying plots document sensor-distance changes and threshold activation. A numerical end-to-end stopping latency is not claimed because these results do not provide a measured latency distribution.
 
----
+## Earlier conference framework
 
-## Sensor Fusion: Capacitive + ToF
+The conference-stage manipulator framework connected sensing to ROS-based trajectory execution. It used proximity information to cancel active trajectory goals when the stop condition was met.
 
-Capacitive sensors have nonlinearity between capacitance and distance. ToF sensors have blind spots at close range. We combine both to resolve each other's weaknesses.
+The later UR10 work extends the use of the sensor from stopping to **continuous reactive avoidance**, including a pick-and-place task. See the [reactive avoidance experiments]({{ '/projects/rmpflow-safe-reactive-motion/#experimental-validation' | relative_url }}).
 
-Collected data pairs *(X: capacitance, Y: ToF distance)* are fitted to an double exponential model:
+## Publication and source
 
-$$X = a \cdot e^{b \cdot Y}$$
+**한성진**, 강현창, 성혁제, 송영빈, 최혁렬, “벤더블 정전용량 기반 근접센서 로봇의 실시간 적응형 반응 제어 프레임워크,” 한국로봇종합학술대회, Pyeongchang, Korea, February 2026 — Poster.
 
-The constants *a* and *b* are dynamically estimated using **least squares** on the collected data pairs. Once determined, the inverse formula gives accurate distance:
-
-$$Y = \frac{1}{b} \cdot (\ln X - \ln a)$$
-
-This fusion approach linearizes the capacitive sensor output and eliminates the ToF near-range blind spot.
-
----
-
-## Adaptive Reactive Control Framework
-
-### Architecture
-The framework connects the proximity sensor to the robot's motion controller via ROS2:
-
-1. **Proximity Sensor** — measures distance at **100 Hz** via CAN bus
-2. **Distance Fitting Node** — applies the exponential fusion model to linearize distance
-3. **Safety State Logic** — compares linearized distance against safety threshold
-4. **Planning Node** — generates quintic polynomial trajectories
-5. **Position Control** — executes joint trajectories; cancels goals on E-stop signal
-
-### Emergency Stop Logic
-When an obstacle enters the safety threshold distance:
-- Safety State Logic immediately **cancels all active trajectory goals**
-- All joint velocities converge to **zero** within milliseconds
-- System returns to monitoring state automatically
-
----
-
-## Experimental Results
-
-### Platform
-- **Robot:** 6-DOF Manipulator (UR series)
-- **Trajectory:** Quintic polynomial joint trajectories
-- **Communication:** CAN bus at 100 Hz
-
-### Results Summary
-
-| Metric | Result |
-|---|---|
-| Sensing range | ~200 mm (stable) |
-| CAN transmission rate | 100 Hz |
-| Emergency stop response | Joint velocities → 0 immediately upon threshold crossing |
-| Platform compatibility | Manipulator + AMR |
-
-Experiments with quintic polynomial trajectories confirmed that **joint velocities converged to zero** the moment an obstacle was detected within the threshold distance demonstrating practical real time safety performance for HRI environments.
-
----
-
-## Publication
-
-> **한성진**, 강현창, 성혁제, 송영빈, 최혁렬,
-> "벤더블 정전용량 기반 근접센서 로봇의 실시간 적응형 반응 제어 프레임워크,"
-> *한국로봇종합학술대회 (KRcC 2026)*, Pyeongchang, Korea, Feb. 2026 — **Poster**
-
----
-
-## Future Work
-
-- Extend the framework to **avoidance control** — enabling the robot to maintain a safe distance while continuing its task
-- Apply to more complex multi-link robot platforms
-- Generalize sensor fusion model for different object materials and surface types
+Mobile-robot validation: S.-J. Han, *Safe Reactive Control for Human-Robot Interaction Using Bendable Capacitive Proximity Sensor*, master's thesis, Sungkyunkwan University, 2026, Section 3.2.

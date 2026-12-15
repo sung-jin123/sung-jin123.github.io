@@ -1,27 +1,46 @@
 ---
 layout: project
-title: "Automated Logistics Management System for Unmanned Convenience Store Using 4-DOF Robot Arm"
-description: "A 4-DOF robot arm system that automatically restocks unmanned convenience store walk-in shelves using YOLO V4 object detection and inverse kinematics."
+title: Vision-Guided Restocking Robot
+description: A 4-DOF robot arm system that automatically restocks unmanned
+  convenience store walk-in shelves using YOLO V4 object detection and inverse
+  kinematics.
 date: 2023-08-01
-categories: [Robotics, Arduino, Computer Vision, Mechatronics]
-featured_image: "/assets/images/projects/capstone-design-4dof/featured.png"
+categories:
+  - Robotics
+  - Arduino
+  - Computer Vision
+  - Mechatronics
+featured_image: /assets/images/projects/capstone-design-4dof/featured.png
 github_url: ""
 demo_url: ""
-
 schematics:
-  - file: "/assets/images/projects/capstone-design-4dof/robot-photo_1.png"
+  - file: /assets/images/projects/capstone-design-4dof/robot-photo_1.png
     title: 4-DOF Robot Arm and YOLO V4 Object Detection Result
-    description: "4-DOF Robot Arm Final Assembly, YOLO V4 Object Detection (Coca-Cola / Pepsi)"
-  - file: "/assets/images/projects/capstone-design-4dof/system-flow.png"
-    description: "System Flow Diagram"
-
-video: "/assets/videos/capstone-design-4dof/demo.mp4"
-
+    description: 4-DOF Robot Arm Final Assembly, YOLO V4 Object Detection (Coca-Cola
+      / Pepsi)
+  - file: /assets/images/projects/capstone-design-4dof/system-flow.png
+    description: System Flow Diagram
+video: /assets/videos/capstone-design-4dof/demo.mp4
+order: 4
+kicker: Capstone · Vision & manipulation
+contribution_summary: YOLOv4 training, inverse kinematics, and manipulator control.
+contributions:
+  - Custom YOLOv4 object detection and coordinate extraction
+  - Manipulator control and inverse kinematics
+  - Predefined motion sequence implementation
+validation_summary: Automatic can grasping and restocking demonstrated on a mock
+  convenience-store shelf.
+gallery:
+  - file: /assets/images/projects/capstone-design-4dof/yolov4-detection.webp
+    description: Example YOLOv4 detections of beverage cans. Displayed scores are
+      per-detection confidence values, not a dataset-level accuracy metric.
+    width: 582
+    height: 714
 ---
 
 ## Overview
 
-This project was developed as a **2023 Capstone Design** at Hansung University, in collaboration with team members 
+This project was developed as a **2023 Capstone Design** at Hansung University as a team project.
 
 The goal was to design an **automated logistics restocking system** for unmanned convenience store walk-in refrigerators. Unmanned convenience stores have grown rapidly (208 → 2,783 stores from 2019–2022), yet their inventory management remains manual. Our system automates this by detecting empty spots via ultrasonic sensor and using a 4-DOF robot arm to restock cans automatically.
 
@@ -66,7 +85,7 @@ Assuming the manipulator is horizontal (worst case):
 
 $$\tau_{total} = 4.36\,\text{N} \times 0.518\,\text{m} + 0.589\,\text{N} \times 0.363\,\text{m} + 1.079\,\text{N} \times 0.214\,\text{m} + 0.686\,\text{N} \times 0.154\,\text{m} = 2.81\,\text{N·m}$$
 
-The AX-12A provides **1.50 N·m stall torque at 12V**, so two motors per joint satisfies the requirement.
+The AX-12A lists **1.50 N·m stall torque at 12V**. Two motors were used at the shoulder and elbow in the prototype; stall torque is not a continuous operating torque rating.
 
 ### Gripper
 
@@ -83,7 +102,7 @@ A 3-finger open-source gripper compatible with AX-12A was adapted. Gripper lengt
 
 ### YOLO V4 Object Detection
 
-YOLO V4 was selected for its real-time performance on a single consumer GPU. The model identifies can types (Coca-Cola / Pepsi) with >90% confidence and outputs bounding box center coordinates `(center_x, center_y)`.
+YOLO V4 was selected for its real-time performance on a single consumer GPU. The model identifies can types (Coca-Cola / Pepsi) in the illustrated detection examples and outputs bounding box center coordinates `(center_x, center_y)`.
 
 To improve detection accuracy, the green conveyor belt background was converted to white using HSV color masking in OpenCV before feeding frames to the detector.
 

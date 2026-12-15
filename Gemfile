@@ -1,10 +1,8 @@
 source "https://rubygems.org"
 
-# Jekyll version
-gem "jekyll", "~> 4.3.0"
-
-# GitHub Pages compatible gems
-gem "github-pages", group: :jekyll_plugins
+# Match the Jekyll and plugin versions used by GitHub Pages.
+# Do not pin Jekyll 4 alongside github-pages (which requires Jekyll 3.10).
+gem "github-pages", "232", group: :jekyll_plugins
 
 # Jekyll plugins
 group :jekyll_plugins do

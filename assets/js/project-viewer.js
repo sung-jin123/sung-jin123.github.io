@@ -277,6 +277,7 @@ class ProjectViewer {
      * Convert project description headers into collapsible sections
      */
     setupCollapsibleSections() {
+        if (document.querySelector('[data-readable]')) return;
         // Find the main content container
         const contentContainer = document.querySelector('.project-description-content');
         if (!contentContainer) return;
@@ -353,7 +354,7 @@ class ProjectViewer {
      */
     setupImageZoom() {
         if (typeof mediumZoom !== 'undefined') {
-            mediumZoom('.gallery-image:not([data-zoomable])', {
+            mediumZoom('.gallery-image, .schematic-image', {
                 background: 'rgba(0, 0, 0, 0.8)',
                 scrollOffset: 40
             });

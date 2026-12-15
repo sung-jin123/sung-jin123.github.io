@@ -5,6 +5,8 @@ layout: default
 <div class="project-hero">
     <div class="container">
         <div class="project-header">
+            <a class="research-back-link" href="{{ '/projects/' | relative_url }}">← All research & projects</a>
+            <p class="eyebrow">{{ page.kicker }}</p>
             <h1 class="project-title">{{ page.title }}</h1>
             <p class="project-description">{{ page.description }}</p>
 
@@ -28,9 +30,10 @@ layout: default
 <div class="project-content">
     <div class="container">
 
-        <div class="project-header-simple">
-            <h1 class="project-title-simple">{{ page.title }}</h1>
-        </div>
+        <section class="project-summary" aria-label="Contribution and validation">
+          <div><h2>My contribution</h2><ul>{% for contribution in page.contributions %}<li>{{ contribution }}</li>{% endfor %}</ul></div>
+          <div><h2>Validation</h2><p>{{ page.validation_summary }}</p></div>
+        </section>
 
         <div class="project-split-layout">
             <!-- Left Column: Text & Info -->
@@ -38,9 +41,7 @@ layout: default
 
                 <!-- Overview / Description -->
                 <section class="project-section-clean" id="description">
-                    <h3>Overview</h3>
-                    <div class="project-description-content">
-                        <p class="project-lead">{{ page.description }}</p>
+                    <div class="project-description-content" data-readable>
                         {{ content }}
                     </div>
                 </section>
@@ -171,7 +172,7 @@ layout: default
                             </video>
                             {% else %}
                             <img src="{{ media.file | relative_url }}"
-                                alt="{{ media.description | default: page.title }}" class="gallery-image" data-zoomable>
+                                alt="{{ media.description | default: page.title }}" class="gallery-image" width="{{ media.width | default: 1600 }}" height="{{ media.height | default: 1000 }}" loading="lazy">
                             {% endif %}
                             {% if media.description %}
                             <p class="media-caption">{{ media.description }}</p>
@@ -230,7 +231,7 @@ layout: default
                             {% endif %}
                             <img src="{{ schematic.file | relative_url }}"
                                 alt="{{ schematic.description | default: 'Circuit Schematic' }}"
-                                class="schematic-image">
+                                class="schematic-image" loading="lazy">
                             {% if schematic.description %}
                             <p class="media-caption">{{ schematic.description }}</p>
                             {% endif %}
@@ -243,7 +244,7 @@ layout: default
                 <!-- Video Section -->
                 {% if page.video %}
                 <section class="project-media-group" id="video">
-                    <video width="100%" controls style="border-radius: var(--radius-md);">
+                    <video width="100%" preload="metadata" controls style="border-radius: var(--radius-md);">
                         <source src="{{ page.video | relative_url }}" type="video/mp4">
                     </video>
                 </section>
@@ -267,7 +268,8 @@ layout: default
 
         <div class="nav-links">
             {% if current_index > 1 %}
-            {% assign prev_project = project_array[current_index | minus: 2] %}
+            {% assign prev_index = current_index | minus: 2 %}
+            {% assign prev_project = project_array[prev_index] %}
             <a href="{{ prev_project.url | relative_url }}" class="nav-link prev">
                 <i class="fas fa-chevron-left"></i>
                 <span>{{ prev_project.title }}</span>

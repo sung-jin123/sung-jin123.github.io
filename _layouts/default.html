@@ -45,16 +45,8 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32x32.png' | relative_url }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16x16.png' | relative_url }}">
 
-    <script>
-    MathJax = {
-        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
-    };
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 </head>
 
 <body>
@@ -94,13 +86,15 @@
     <script src="{{ '/assets/js/project-viewer.js' | relative_url }}"></script>
     {% endif %}
 
-    <!-- Mermaid.js -->   
+    <!-- Mermaid.js -->
     <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({ startOnLoad: true, theme: 'dark' });</script>
 
-    <!-- GoatCounter Analytics -->
+    <!-- Production analytics only; local review does not count visits. -->
+    {% if jekyll.environment == 'production' %}
     <script data-goatcounter="https://sungjin123.goatcounter.com/count"
     async src="//gc.zgo.at/count.js"></script>
+    {% endif %}
 </body>
 
 </html>

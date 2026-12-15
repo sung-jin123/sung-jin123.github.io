@@ -23,7 +23,7 @@ class MESGROApp {
     setupMobileMenu() {
         const mobileToggle = document.getElementById('mobile-menu-toggle');
         const siteNav = document.getElementById('site-nav');
-        
+
         if (!mobileToggle || !siteNav) return;
 
         mobileToggle.addEventListener('click', () => {
@@ -61,7 +61,7 @@ class MESGROApp {
         const themeToggle = document.getElementById('theme-toggle');
         // Allow for the icon to be finding more flexibly
         const themeIcon = themeToggle ? themeToggle.querySelector('i') : null;
-        
+
         if (!themeToggle) {
             console.warn('Theme toggle button not found');
             return;
@@ -70,14 +70,14 @@ class MESGROApp {
         // Check for saved theme preference or default to 'dark'
         const savedTheme = localStorage.getItem('theme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
-        
+
         // Function to update icon
         const updateIcon = (theme) => {
             if (!themeIcon) return;
-            
+
             // Remove both potentially to be safe
             themeIcon.classList.remove('fa-moon', 'fa-sun');
-            
+
             if (theme === 'dark') {
                 themeIcon.classList.add('fa-sun'); // Sun icon for dark mode (switch to light)
             } else {
@@ -91,13 +91,13 @@ class MESGROApp {
         // Toggle theme on button click
         themeToggle.addEventListener('click', (e) => {
             e.preventDefault(); // Prevent any default button behavior
-            
+
             const currentTheme = document.documentElement.getAttribute('data-theme');
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
+
             document.documentElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
-            
+
             updateIcon(newTheme);
         });
     }
@@ -107,13 +107,13 @@ class MESGROApp {
      */
     setupSmoothScrolling() {
         const links = document.querySelectorAll('a[href^="#"]');
-        
+
         links.forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
                 const targetId = link.getAttribute('href');
                 const targetElement = document.querySelector(targetId);
-                
+
                 if (targetElement) {
                     targetElement.scrollIntoView({
                         behavior: 'smooth',
@@ -278,16 +278,3 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Make Utils available globally
 window.MESGROUtils = Utils;
-
-// Service Worker registration for PWA capabilities (optional)
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-            .then(registration => {
-                console.log('SW registered: ', registration);
-            })
-            .catch(registrationError => {
-                console.log('SW registration failed: ', registrationError);
-            });
-    });
-}
